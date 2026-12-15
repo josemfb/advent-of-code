@@ -1,12 +1,19 @@
-with open("01.txt") as f:
-    instructions = f.read()
+with open("01.txt") as file:
+    instructions = file.read()
 
-position = 0
+floor = 0
+position = 1
+basement = False
 
 for instruction in instructions:
     if instruction == "(":
-        position += 1
+        floor += 1
     elif instruction == ")":
-        position -= 1
+        floor -= 1
 
-print(f"Santa is on the floor {position}")
+    if floor == -1 and not basement:
+        print(f"Instruction {position} takes Santa to the basement.")
+        basement = True
+    position += 1
+
+print(f"Santa ends on the floor {floor}.")
